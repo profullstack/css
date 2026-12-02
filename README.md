@@ -10,14 +10,6 @@ Build accessible, responsive interfaces from semantic HTML. Get useful defaults 
 
 ## Install
 
-The source package is ready for its first public npm release. Until it is published, install directly from a local checkout:
-
-```sh
-npm install /path/to/profullstack-css
-```
-
-After publication, use the registry install:
-
 ```sh
 npm install @profullstack/css
 ```
@@ -26,7 +18,7 @@ npm install @profullstack/css
 @import "@profullstack/css";
 ```
 
-Or use the stylesheet directly from a CDN after publication:
+Or use the stylesheet directly from a CDN:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@profullstack/css/css/profullstack.css">
