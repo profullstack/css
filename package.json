@@ -1,6 +1,6 @@
 {
   "name": "@profullstack/css",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A semantic, agent-friendly CSS foundation for real interfaces.",
   "license": "MIT",
   "type": "module",
