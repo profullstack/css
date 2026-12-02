@@ -25,4 +25,3 @@ Initial source release.
 - Add launch page, rendered documentation, and example interfaces.
 - Publish under the MIT license.
 
-The package source is prepared for its npm registry release.
