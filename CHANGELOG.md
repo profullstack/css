@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — 2026-12-02
+
+Ten more looks, in two new categories (17 in all).
+
+- 80s/90s walled gardens: `prodigy`, `aol`, `compuserve`, `bbs` (ANSI dial-up), `minitel`.
+- Modern magazine: `editorial`, `swiss`, `brutalist`, `glass`, `bento`.
+- `examples/looks.html` groups the switcher by category. Manifest contract 1.4.0 (`looks.categories`).
+
 ## 0.4.0 — 2026-12-02
 
 Looks: whole-page art directions, opt-in.

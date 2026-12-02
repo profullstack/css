@@ -71,4 +71,4 @@ For exact spellings and snippets, read `css/manifest.json`. For the complete hum
 
 ## Looks layer (opt-in)
 
-`css/looks.css` (`@profullstack/css/looks`, not imported by default) adds `data-look="neon|matrix|terminal|amber|synthwave|geocities|vaporwave"` on `<html>`. Use only those values. Hooks: `[data-look-marquee]` (one child with the text) and `canvas[data-look-fx]` (matrix rain via `startMatrixRain()` in `examples/examples.js`). Do not hand-write a parallel neon or retro palette; pick a look.
+`css/looks.css` (`@profullstack/css/looks`, not imported by default) adds `data-look` (retro screens: neon, matrix, terminal, amber, synthwave, geocities, vaporwave; walled gardens: prodigy, aol, compuserve, bbs, minitel; modern magazine: editorial, swiss, brutalist, glass, bento; see `looks.categories` in the manifest) on `<html>`. Use only those values. Hooks: `[data-look-marquee]` (one child with the text) and `canvas[data-look-fx]` (matrix rain via `startMatrixRain()` in `examples/examples.js`). Do not hand-write a parallel neon or retro palette; pick a look.

@@ -191,5 +191,15 @@ Whole-page art directions for launch pages, landing pages and anything that shou
 | `synthwave` | 80s sunset, chrome headline, moving grid floor |
 | `geocities` | 90s homepage: stars, Comic Sans, bevels, `[data-look-marquee]` banner |
 | `vaporwave` | pastel 95 desktop, window chrome on cards |
+| `prodigy` | 1990 Prodigy: navy, NAPLPS blocks, gray command bar |
+| `aol` | 1996 AOL: teal desktop, gray chrome, navy title bars |
+| `compuserve` | DOS CompuServe: blue screen, cyan menu bar, double boxes |
+| `bbs` | ANSI dial-up board: shading blocks, cyan and magenta |
+| `minitel` | French videotex: teletext colors, double height |
+| `editorial` | print magazine: serif italic, drop cap, red kicker |
+| `swiss` | Swiss style: Helvetica, red bar, 12-column grid |
+| `brutalist` | giant outlined type, hard shadows, yellow page |
+| `glass` | aurora mesh, frosted cards, gradient type |
+| `bento` | keynote tiles, gradient headline |
 
 A look re-points the `--pf-*` tokens, so every component follows; it sets its own `color-scheme`, and all motion stops under `prefers-reduced-motion`. See `examples/looks.html`.
