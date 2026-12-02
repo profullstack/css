@@ -1,6 +1,7 @@
-@layer pf.tokens, pf.reset, pf.base, pf.layout, pf.components, pf.platform, pf.utilities;
+@layer pf.tokens, pf.reset, pf.base, pf.layout, pf.components, pf.widgets, pf.platform, pf.utilities;
 
 @import url("./tokens.css");
+@import url("./widgets.css");
 @import url("./platform.css");
 
 @layer pf.reset {

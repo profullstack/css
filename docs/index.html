@@ -63,6 +63,8 @@
           <li><a href="#start">Quick start</a></li>
           <li><a href="#layout">Layout</a></li>
           <li><a href="#components">Components</a></li>
+          <li><a href="#widgets">Widgets</a></li>
+          <li><a href="#tv">TV mode</a></li>
           <li><a href="#themes">Themes</a></li>
           <li><a href="#customize">Customize</a></li>
           <li><a href="#agents">Agents</a></li>
@@ -71,7 +73,7 @@
 
       <article class="docs-content">
         <header class="stack" data-space="sm">
-          <p class="eyebrow">Documentation / 0.1.0</p>
+          <p class="eyebrow">Documentation / 0.3.0</p>
           <h1>Make the browser do more.</h1>
           <p class="muted">A small stylesheet that starts with semantic HTML, gives it considered defaults, and makes its interface clear to the next person or agent who reads it.</p>
         </header>
@@ -128,6 +130,36 @@
             <article class="card stack" data-space="sm"><h3>Forms</h3><p>Label each control. Connect helper and error text with <code>aria-describedby</code>; mark invalid input with <code>aria-invalid="true"</code>.</p><label for="docs-email">Work email</label><input id="docs-email" type="email" placeholder="you@example.com"></article>
             <article class="card stack" data-space="sm"><h3>Native patterns</h3><p>Tables, <code>details</code>, progress, meter, and <code>dialog</code> receive baseline styles. Native behavior remains with the browser or your application.</p><details><summary>Show details</summary><p>Disclosure requires no JavaScript.</p></details></article>
           </div>
+        </section>
+
+        <section class="docs-section" id="widgets">
+          <h2>Widgets</h2>
+          <p>The widgets layer styles the pieces apps keep rebuilding. It is still plain CSS: paging a scroller, switching a tab or picking a date is your app's code, and <code>examples/examples.js</code> shows each in a few lines.</p>
+          <div class="component-list">
+            <article class="card stack" data-space="sm"><h3>Icon buttons and menus</h3><p><code>.icon-button</code> with <code>data-count</code> for carts, inboxes and bells; <code>.menu</code> inside a popover for account and action menus.</p><div class="cluster"><button type="button" class="icon-button" aria-label="Cart, 3 items" data-count="3" popovertarget="docs-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="18" cy="20.5" r="1.3"/></svg></button><div id="docs-cart" popover data-anchor><ul class="menu"><li><small>Cart</small></li><li><a href="#widgets">Headphones<span class="badge">$189</span></a></li><li><a href="#widgets">Keyboard<span class="badge">$129</span></a></li><hr><li><a href="#widgets">Checkout</a></li></ul></div></div></article>
+            <article class="card stack" data-space="sm"><h3>Scrollers</h3><p><code>.scroller</code> on a list of focusable items, in a <code>.scroller-frame</code> with <code>data-scroll="prev|next"</code> arrows. Keyboard, touch and TV remotes scroll it by moving focus.</p><ul class="scroller" role="list" aria-label="Sample row" style="--pf-scroller-item: 6rem"><li><a class="tile" href="#widgets" data-shape="square"><span aria-hidden="true">1</span><small>One</small></a></li><li><a class="tile" href="#widgets" data-shape="square"><span aria-hidden="true">2</span><small>Two</small></a></li><li><a class="tile" href="#widgets" data-shape="square"><span aria-hidden="true">3</span><small>Three</small></a></li><li><a class="tile" href="#widgets" data-shape="square"><span aria-hidden="true">4</span><small>Four</small></a></li></ul></article>
+            <article class="card stack" data-space="sm"><h3>Dates</h3><p>Native date inputs match the theme. <code>table.calendar</code> is a picker or, with <code>data-view="month"</code>, a calendar display with <code>.event</code> chips; <code>.field-group</code> joins a range.</p><div class="field-group"><input type="date" aria-label="From" value="2026-12-18"><span>→</span><input type="date" aria-label="To" value="2026-12-23"></div></article>
+            <article class="card stack" data-space="sm"><h3>Color and controls</h3><p>A styled <code>input[type="color"]</code>, <code>.swatches</code> radios, <code>role="switch"</code>, <code>.segmented</code>, <code>.rating</code> and tabs.</p><div class="cluster"><input type="color" value="#126b55" aria-label="Color"><label><input type="checkbox" role="switch" checked>On</label><span class="ring" data-size="sm" style="--value: 72" role="img" aria-label="72 percent">72</span></div></article>
+          </div>
+          <p>Also included: <code>.media</code> rows, <code>.avatar</code>, <code>.toasts</code>, <code>.steps</code>, <code>.skeleton</code>, <code>.stat</code>, <code>.timeline</code>, <code>.breadcrumbs</code>, <code>.pagination</code>, <code>.dropzone</code> and a three-pane <code>.inbox</code>. See them together in <a href="../examples/widgets.html">widgets</a>, <a href="../examples/calendar.html">dates and calendars</a> and <a href="../examples/inbox.html">inbox</a>.</p>
+        </section>
+
+        <section class="docs-section" id="tv">
+          <h2>TV mode</h2>
+          <p>Set <code>data-input="tv"</code> on <code>&lt;html&gt;</code> for a 10-foot interface: larger type and targets, an overscan-safe inset, a loud focus ring that also shows on TV browsers without <code>:focus-visible</code>, zooming tiles and always-visible scroller arrows.</p>
+          <pre class="code-sample"><code>&lt;html data-input="tv" data-theme="dark"&gt;
+  …
+  &lt;section&gt;
+    &lt;h2&gt;Continue watching&lt;/h2&gt;
+    &lt;div class="scroller-frame"&gt;
+      &lt;button type="button" data-scroll="prev" aria-label="Back" tabindex="-1"&gt;‹&lt;/button&gt;
+      &lt;ul class="scroller" role="list"&gt;
+        &lt;li&gt;&lt;a class="tile" href="/watch/1"&gt;&lt;img src="/still.jpg" alt=""&gt;&lt;strong&gt;Night Shift&lt;/strong&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;button type="button" data-scroll="next" aria-label="Forward" tabindex="-1"&gt;›&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;</code></pre>
+          <p>TV browsers move focus with the D-pad on their own, so make every item a real link or button. Try <a href="../examples/tv.html">the TV example</a> with the arrow keys. The framework uses cascade layers, so a TV browser needs Chromium 99 or newer.</p>
         </section>
 
         <section class="docs-section" id="themes">

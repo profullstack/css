@@ -1,7 +1,7 @@
 {
   "name": "@profullstack/css",
-  "version": "0.2.1",
-  "description": "A semantic, agent-friendly CSS foundation for real interfaces.",
+  "version": "0.3.0",
+  "description": "A semantic, agent-friendly CSS foundation for real interfaces, with widgets and a TV mode.",
   "license": "MIT",
   "type": "module",
   "style": "./css/profullstack.css",
@@ -33,7 +33,8 @@
     "./css": "./css/profullstack.css",
     "./tokens": "./css/tokens.css",
     "./manifest": "./css/manifest.json",
-    "./platform": "./css/platform.css"
+    "./platform": "./css/platform.css",
+    "./widgets": "./css/widgets.css"
   },
   "keywords": [
     "css",
@@ -45,6 +46,11 @@
     "modern-css",
     "view-transitions",
     "anchor-positioning",
-    "progressive-enhancement"
+    "progressive-enhancement",
+    "tv",
+    "widgets",
+    "calendar",
+    "date-picker",
+    "color-picker"
   ]
 }

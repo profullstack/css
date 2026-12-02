@@ -33,6 +33,7 @@ Or use the stylesheet directly from a CDN:
 - CSS custom properties for product-level branding.
 - A machine-readable manifest and an `AGENTS.md` generation contract.
 - A platform layer with the newest CSS on the same markup: themed `<select>`, auto-growing textareas, animated `<details>` and dialogs, anchored popovers, a no-script carousel, gap rules, scroll reveal, view transitions, and squircle corners. Each one is progressive enhancement.
+- A widgets layer: scrollers with previous/next arrows, a TV (10-foot) mode, cart and menu dropdowns, icon buttons with counts, calendars and date pickers, a color picker, switches, segmented controls, tabs, toasts, breadcrumbs, pagination, steps, stats, progress rings, ratings, drop zones, timelines and a three-pane inbox.
 - No JavaScript, build step, or runtime dependencies.
 
 ## Quick start
@@ -108,6 +109,36 @@ Available theme values: `light`, `dark`. Without an attribute, the user's system
 
 See `examples/platform.html` for all of them on one page.
 
+## Widgets layer
+
+`css/widgets.css` (imported by default, also `@profullstack/css/widgets`) styles composed pieces from the same tokens. It is still plain CSS: paging a scroller, switching tabs or picking a date is app code, and `examples/examples.js` shows each one in a few lines.
+
+| Widget | Markup |
+| --- | --- |
+| Scroller with arrows | `.scroller-frame` > `button[data-scroll="prev"]`, `ul.scroller`, `button[data-scroll="next"]`; `data-axis="block"` for a column |
+| Media tile | `a.tile[data-shape="poster\|square"]`, art first |
+| TV mode | `<html data-input="tv">` |
+| Icon button + count | `button.icon-button[data-count="3"][aria-label="Cart, 3 items"]` |
+| Menu | `ul.menu` in a `[popover]` or `<dialog>` |
+| List row | `.media` (art, body, aside), `.thumb`, `.avatar`, `.avatar-group` |
+| Calendar | `table.calendar` (picker) or `table.calendar[data-view="month"]` with `.event` chips |
+| Joined controls | `.field-group` (date ranges, steppers, URL add-ons) |
+| Color | `input[type="color"]`, `.swatches` radios with `--swatch` |
+| Switch | `input[type="checkbox"][role="switch"]` |
+| Segmented | `.segmented[role="radiogroup"]` of labels wrapping radios |
+| Tabs | `[role="tablist"]`, `[role="tab"][aria-selected]`, `[role="tabpanel"]` |
+| Status | `.toasts`, `.steps`, `.skeleton`, `.stat` + `[data-trend]`, `.ring` with `--value` |
+| Navigation | `nav.breadcrumbs`, `nav.pagination` |
+| Input | `.rating` (radios, 5 to 1), `label.dropzone` around a file input |
+| Feed | `ol.timeline` with `data-tone` |
+| Inbox | `.inbox` > `nav`, `section`, `article` |
+
+### TV and remote controls
+
+Set `data-input="tv"` on `<html>` for a 10-foot interface: larger type and targets, an overscan-safe inset, a loud `:focus` ring that also shows on TV browsers without `:focus-visible`, zooming tiles and always-visible scroller arrows. TV browsers move focus with the D-pad, so make every item a real link or button and keep the arrows at `tabindex="-1"`. `examples/tv.html` adds a short spatial-navigation script so the arrow keys behave like a remote on a desktop. The framework uses cascade layers, so TV browsers need Chromium 99 or newer.
+
+See `examples/widgets.html`, `examples/tv.html`, `examples/calendar.html` and `examples/inbox.html`.
+
 ## Documentation
 
 - `docs/agent-guide.md` — complete generation and usage guide.
@@ -118,7 +149,7 @@ See `examples/platform.html` for all of them on one page.
 
 ## Scope
 
-This is a CSS foundation, not a component runtime. It styles native `<dialog>` and form controls but does not open dialogs, validate inputs, submit forms, or implement menus. Use semantic HTML and add application behavior where it belongs.
+This is a CSS foundation, not a component runtime. It styles native `<dialog>` and form controls, menus, tabs, calendars and scrollers, but does not open dialogs, validate inputs, submit forms, switch tabs or page a scroller. Use semantic HTML and add application behavior where it belongs.
 
 ## License
 
