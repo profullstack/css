@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-02
+
+- Docs: install from npm (`npm install @profullstack/css`) and link the hosted stylesheet; drop the pre-release local-checkout instructions.
+
 ## 0.2.0 — 2026-12-02
 
 Platform layer: the newest CSS on the same semantic markup, all progressive enhancement.
