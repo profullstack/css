@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 — 2026-12-02
+
+- High converting looks: the call to action is a filled primary button inside `.field-group` too (it rendered as a neutral add-on).
+
 ## 0.6.0 — 2026-12-02
 
 Ten more looks in three new categories (27 in all).

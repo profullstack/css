@@ -363,6 +363,12 @@
      call to action, short line length, trust cues near the button, nothing that
      competes with the form. A/B test them against each other (@profullstack/abtest). */
 
+  /* The call to action is always a filled primary button, also inside a .field-group. */
+  :root:is([data-look="clarity"], [data-look="split"], [data-look="midnight"], [data-look="urgency"]) :is(.field-group > button, button[type="submit"]) {
+    background: var(--pf-color-primary); color: var(--pf-color-on-primary); border-color: var(--pf-color-primary); font-weight: 700;
+  }
+  :root:is([data-look="clarity"], [data-look="split"], [data-look="midnight"], [data-look="urgency"]) :is(.field-group > button, button[type="submit"]):hover { background: var(--pf-color-primary-hover); }
+
   /* clarity: white, centered, one huge benefit line and an orange button */
   :root[data-look="clarity"] {
     color-scheme: light;
