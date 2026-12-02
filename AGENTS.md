@@ -68,3 +68,7 @@ Keep keyboard focus visible. Preserve native keyboard behavior. Respect `prefers
 ## Machine-readable reference
 
 For exact spellings and snippets, read `css/manifest.json`. For the complete human guide, read `docs/agent-guide.md` and `README.md`.
+
+## Looks layer (opt-in)
+
+`css/looks.css` (`@profullstack/css/looks`, not imported by default) adds `data-look="neon|matrix|terminal|amber|synthwave|geocities|vaporwave"` on `<html>`. Use only those values. Hooks: `[data-look-marquee]` (one child with the text) and `canvas[data-look-fx]` (matrix rain via `startMatrixRain()` in `examples/examples.js`). Do not hand-write a parallel neon or retro palette; pick a look.

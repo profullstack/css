@@ -171,3 +171,25 @@ This is a CSS foundation, not a component runtime. It styles native `<dialog>` a
 ## License
 
 MIT. Independent implementation; not affiliated with Pico CSS.
+
+## Looks (opt-in)
+
+Whole-page art directions for launch pages, landing pages and anything that should not look like a dashboard:
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/@profullstack/css/css/profullstack.css">
+<link rel="stylesheet" href="https://unpkg.com/@profullstack/css/css/looks.css">
+<html data-look="geocities">
+```
+
+| `data-look` | |
+| --- | --- |
+| `neon` | pink and cyan tubes on black, flickering headline |
+| `matrix` | green monospace on black; add `<canvas data-look-fx>` and `startMatrixRain()` from `examples/examples.js` for the rain |
+| `terminal` | a CLI session: `$` prompt, blinking block cursor, window dots on cards |
+| `amber` | 1983 phosphor CRT with scanlines |
+| `synthwave` | 80s sunset, chrome headline, moving grid floor |
+| `geocities` | 90s homepage: stars, Comic Sans, bevels, `[data-look-marquee]` banner |
+| `vaporwave` | pastel 95 desktop, window chrome on cards |
+
+A look re-points the `--pf-*` tokens, so every component follows; it sets its own `color-scheme`, and all motion stops under `prefers-reduced-motion`. See `examples/looks.html`.
