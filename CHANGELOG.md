@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 — 2026-12-02
+
+Widgets layer and TV mode.
+
+- Add `css/widgets.css` in a new `pf.widgets` cascade layer (after components, before platform), imported by default and exported as `@profullstack/css/widgets`.
+- Scrollers: `.scroller` (horizontal or `data-axis="block"`) with scroll-driven edge fades, and `.scroller-frame` previous/next arrows that hide at each end.
+- TV mode: `data-input="tv"` on `<html>` for 10-foot sizes, overscan-safe inset, loud `:focus` rings, zooming `.tile` focus and always-visible arrows.
+- `.tile`, `.icon-button` with `data-count`, `.menu`, `.media`, `.thumb`, `.avatar`, `.avatar-group`.
+- Dates: `table.calendar` pickers (today, chosen, range, outside days), `data-view="month"` display with `.event` chips, styled native date and time inputs, `.field-group` for ranges and add-ons.
+- Color: styled `input[type="color"]` and `.swatches` radio groups.
+- Switch (`role="switch"`), `.segmented`, ARIA tabs, `.toasts`, `.breadcrumbs`, `.pagination`, `.steps`, `.skeleton`, `.stat` with `data-trend`, `.ring`, `.rating`, `.dropzone`, `.timeline`, and a three-pane `.inbox`.
+- `.cluster[data-justify]`.
+- New examples: `widgets.html`, `tv.html`, `calendar.html`, `inbox.html`, with `examples/examples.js` for app behaviour (scroller paging, tabs, D-pad navigation, toasts, date picking, color picking). The package itself still ships no JavaScript.
+- Manifest contract 1.2.0 (new components and an `inputModes.tv` entry).
+
 ## 0.2.1 — 2026-12-02
 
 - Docs: install from npm (`npm install @profullstack/css`) and link the hosted stylesheet; drop the pre-release local-checkout instructions.

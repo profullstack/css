@@ -103,6 +103,45 @@ Automatic upgrades need no markup: a single `<select>` gets a themed picker, a `
 
 Corner shape is one token: `:root { --pf-corner-shape: squircle; }` reshapes cards, buttons, inputs, dialogs, and popovers.
 
+## Widgets
+
+The widgets layer covers the pieces apps keep rebuilding. Compose them from these names only.
+
+```html
+<!-- App bar: icon buttons with counts open anchored popovers -->
+<button type="button" class="icon-button" aria-label="Cart, 3 items" data-count="3" popovertarget="cart"><svg aria-hidden="true">…</svg></button>
+<div id="cart" popover data-anchor>
+  <ul role="list" class="stack">
+    <li class="media"><span class="thumb">…</span><div><strong>Headphones</strong><small>Qty 1</small></div><span>$189</span></li>
+  </ul>
+  <a class="button" href="/checkout">Checkout</a>
+</div>
+
+<!-- Scroller with arrows; the app pages it with scrollBy() -->
+<div class="scroller-frame">
+  <button type="button" data-scroll="prev" aria-label="Previous" tabindex="-1">‹</button>
+  <ul class="scroller" role="list" aria-label="Trending">
+    <li><a class="tile" href="/t/1" data-shape="poster"><img src="/p.jpg" alt=""><strong>Title</strong></a></li>
+  </ul>
+  <button type="button" data-scroll="next" aria-label="Next" tabindex="-1">›</button>
+</div>
+
+<!-- Date range: joined inputs plus a picker in a popover -->
+<div class="field-group">
+  <input type="date" aria-label="Check in"><span>→</span><input type="date" aria-label="Check out">
+  <button type="button" popovertarget="stay" aria-label="Choose dates">📅</button>
+</div>
+<div id="stay" popover data-anchor><table class="calendar">…</table></div>
+
+<!-- Color: native picker plus preset swatches -->
+<div class="swatches" role="radiogroup" aria-label="Brand color">
+  <input type="radio" name="c" value="#126b55" style="--swatch: #126b55" aria-label="Teal" checked>
+</div>
+<input type="color" value="#126b55" aria-label="Custom color">
+```
+
+TV apps: set `data-input="tv"` on `<html>`. Build shelves from `section > h2 + .scroller-frame` with `.tile` links; D-pad focus does the rest.
+
 ## Theme control
 
 The browser preference is the default. An app with a theme setting can write `data-theme="light"` or `data-theme="dark"` onto the root `<html>` element. The application owns persistence and the control; the stylesheet only provides the colors.
