@@ -40,6 +40,7 @@ Or use the stylesheet directly from a CDN after publication:
 - Visible keyboard focus and reduced-motion support.
 - CSS custom properties for product-level branding.
 - A machine-readable manifest and an `AGENTS.md` generation contract.
+- A platform layer with the newest CSS on the same markup: themed `<select>`, auto-growing textareas, animated `<details>` and dialogs, anchored popovers, a no-script carousel, gap rules, scroll reveal, view transitions, and squircle corners. Each one is progressive enhancement.
 - No JavaScript, build step, or runtime dependencies.
 
 ## Quick start
@@ -93,6 +94,27 @@ To select a theme explicitly, set an attribute on the root element:
 ```
 
 Available theme values: `light`, `dark`. Without an attribute, the user's system preference wins.
+
+## Platform layer
+
+`css/platform.css` is imported by default and upgrades native markup where the browser supports it. Older browsers keep the baseline, and nothing depends on JavaScript.
+
+| Feature | Markup | CSS behind it |
+| --- | --- | --- |
+| Themed select picker | `<select>` | `appearance: base-select`, `::picker(select)` |
+| Auto-growing textarea | `<textarea>` without `rows` | `field-sizing: content` |
+| Errors after interaction | `required`, `type="email"`, … | `:user-invalid` |
+| Animated disclosure | `<details>` | `::details-content`, `interpolate-size` |
+| Animated dialog + scroll lock | `<dialog>` with `commandfor`, `closedby="any"` | `@starting-style`, `allow-discrete`, `:has(dialog:modal)` |
+| Anchored popover | `<div popover data-anchor>` | anchor positioning, `position-try-fallbacks` |
+| Carousel | `<ul class="carousel">` | scroll snap, `::scroll-button`, `::scroll-marker` |
+| Gap rules | `.grid[data-rules]`, `.cluster[data-rules]` | CSS gap decorations |
+| Scroll reveal | `[data-reveal]` | `animation-timeline: view()`, `sibling-index()` |
+| Page cross-fade | same-origin links | `@view-transition` |
+| Optical centring | buttons, badges | `text-box: trim-both cap alphabetic` |
+| Corner shapes | `--pf-corner-shape: squircle` | `corner-shape` |
+
+See `examples/platform.html` for all of them on one page.
 
 ## Documentation
 

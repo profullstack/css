@@ -22,6 +22,8 @@
     --pf-radius-md: 0.85rem;
     --pf-radius-lg: 1.25rem;
     --pf-radius-pill: 999px;
+    --pf-corner-shape: round;
+    --pf-carousel-item: 20rem;
     --pf-space-1: 0.25rem;
     --pf-space-2: 0.5rem;
     --pf-space-3: 0.75rem;

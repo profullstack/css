@@ -71,6 +71,38 @@ The package is plain CSS. Import it in the app's global stylesheet, before app-s
 
 Provide error text and connect it to its field. Do not use placeholder text as the only label.
 
+## Platform features
+
+The platform layer upgrades native markup in browsers that support it and leaves the baseline everywhere else. Use the markup below and nothing more.
+
+```html
+<!-- Anchored popover: placed under the button, flips when space runs out -->
+<button type="button" popovertarget="help">What's included?</button>
+<div id="help" popover data-anchor>Ten seats, SSO and audit logs.</div>
+
+<!-- Modal dialog with no script: invoker command, light dismiss, animated -->
+<button type="button" commandfor="confirm" command="show-modal">Archive</button>
+<dialog id="confirm" closedby="any" aria-labelledby="confirm-title">
+  <form method="dialog" class="stack">
+    <h2 id="confirm-title">Archive this project?</h2>
+    <div class="cluster"><button value="yes" data-variant="danger">Archive</button><button value="no" data-variant="secondary">Cancel</button></div>
+  </form>
+</dialog>
+
+<!-- Carousel: scroll-snap everywhere, native buttons and markers where supported -->
+<ul class="carousel" role="list" aria-label="Highlights">
+  <li class="card">One</li><li class="card">Two</li><li class="card">Three</li>
+</ul>
+
+<!-- Divider lines between grid cells, and a staggered scroll-in -->
+<div class="grid" data-columns="3" data-rules>…</div>
+<div class="grid" data-reveal>…</div>
+```
+
+Automatic upgrades need no markup: a single `<select>` gets a themed picker, a `<textarea>` without `rows` grows with its content, invalid fields turn red only after interaction, `<details>` animates its height, page scroll locks while a modal is open, and same-origin navigations cross-fade. Disable the cross-fade with `@view-transition { navigation: none; }` in the app stylesheet.
+
+Corner shape is one token: `:root { --pf-corner-shape: squircle; }` reshapes cards, buttons, inputs, dialogs, and popovers.
+
 ## Theme control
 
 The browser preference is the default. An app with a theme setting can write `data-theme="light"` or `data-theme="dark"` onto the root `<html>` element. The application owns persistence and the control; the stylesheet only provides the colors.

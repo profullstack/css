@@ -1,11 +1,13 @@
 {
   "name": "@profullstack/css",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A semantic, agent-friendly CSS foundation for real interfaces.",
   "license": "MIT",
   "type": "module",
   "style": "./css/profullstack.css",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "publishConfig": {
     "access": "public"
   },
@@ -30,7 +32,8 @@
     ".": "./css/profullstack.css",
     "./css": "./css/profullstack.css",
     "./tokens": "./css/tokens.css",
-    "./manifest": "./css/manifest.json"
+    "./manifest": "./css/manifest.json",
+    "./platform": "./css/platform.css"
   },
   "keywords": [
     "css",
@@ -38,6 +41,10 @@
     "semantic-html",
     "accessible",
     "agent-friendly",
-    "design-system"
+    "design-system",
+    "modern-css",
+    "view-transitions",
+    "anchor-positioning",
+    "progressive-enhancement"
   ]
 }
