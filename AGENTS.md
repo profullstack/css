@@ -21,7 +21,7 @@ This file is the short, stable interface guide for coding agents working in a pr
 
 ## Supported layout vocabulary
 
-`container`, `prose`, `stack`, `cluster`, `grid`, `split`, and `section` are the complete layout primitives. Use `data-space="sm|lg"` on `.stack` and `data-columns="2|3|4"` on `.grid` when needed. Layouts adapt to narrow screens without breakpoint classes.
+`container`, `prose`, `stack`, `cluster`, `grid`, `split`, and `section` are the complete layout primitives. Use `data-space="sm|lg"` on `.stack` and `data-columns="2|3|4"` on `.grid` when needed. Add `data-rules` to `.grid` or `.cluster` for divider lines in the gaps, and `data-reveal` to `.grid`, `.stack`, or `.cluster` for a staggered scroll-in. Layouts adapt to narrow screens without breakpoint classes.
 
 ## Supported component vocabulary
 
@@ -30,7 +30,13 @@ This file is the short, stable interface guide for coding agents working in a pr
 - `data-variant="secondary|ghost|danger"` for button variants.
 - `.alert` with `role="status"` or `role="alert"` when appropriate; use `data-tone="success|warning|danger"` for status tone.
 - `.badge` for a short label; use `data-tone="success|warning|danger"` when tone adds meaning.
-- Native controls, tables, details/summary, progress, meter, and dialog elements receive baseline styling.
+- `.carousel` on a `<ul role="list">` of items for a horizontal scroll-snap row; the browser adds previous/next buttons and dot markers where supported.
+- `[popover]` for a light surface opened by `<button popovertarget="id">`; add `data-anchor` (or `data-anchor="top|end"`) to place it next to that button.
+- Native controls, tables, details/summary, progress, meter, and dialog elements receive baseline styling. Open dialogs with `<button commandfor="id" command="show-modal">`; add `closedby="any"` for light dismiss.
+
+## Platform layer
+
+`css/platform.css` (imported automatically) adds the newest CSS to the same markup: themed `<select>` pickers, auto-growing textareas, `:user-invalid` errors, animated `<details>`, dialog and popover entry animations, scroll lock under a modal, anchored popovers, native carousel controls, gap decorations, scroll reveal, cross-document view transitions, and optical text trimming in buttons and badges. Every feature is guarded by `@supports` or a media query, so do not add fallbacks or JavaScript for them. Set `--pf-corner-shape: squircle|bevel|scoop|notch` to reshape every surface.
 
 ## Tokens and themes
 
