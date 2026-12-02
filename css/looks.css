@@ -24,6 +24,7 @@
   @keyframes pf-look-flicker { 0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; } 20%, 24%, 55% { opacity: .55; } }
   @keyframes pf-look-grid { to { background-position: 0 40px, 0 0; } }
   @keyframes pf-look-marquee { to { transform: translateX(-100%); } }
+  @keyframes pf-look-pulse { 50% { box-shadow: 0 0 0 10px rgb(225 29 72 / 0); } 0%, 100% { box-shadow: 0 0 0 0 rgb(225 29 72 / .45); } }
   @keyframes pf-look-aurora { to { background-position: 100% 60%; } }
 
   /* neon: pink and cyan tubes on black --------------------------------- */
@@ -356,6 +357,187 @@
   :root[data-look="bento"] button, :root[data-look="bento"] .button { border-radius: 999px; }
   :root[data-look="bento"] .badge { border: 0; background: transparent; color: #bf4800; font-weight: 600; padding: 0; }
 
+
+  /* ===== High converting =============================================
+     Built on landing-page conversion basics: one focal headline, one high-contrast
+     call to action, short line length, trust cues near the button, nothing that
+     competes with the form. A/B test them against each other (@profullstack/abtest). */
+
+  /* clarity: white, centered, one huge benefit line and an orange button */
+  :root[data-look="clarity"] {
+    color-scheme: light;
+    --pf-font-sans: "Inter", system-ui, sans-serif;
+    --pf-color-canvas: #fff; --pf-color-surface: #fff; --pf-color-surface-raised: #f8fafc;
+    --pf-color-ink: #0f172a; --pf-color-ink-muted: #475569; --pf-color-border: #e2e8f0;
+    --pf-color-primary: #f97316; --pf-color-primary-hover: #ea580c; --pf-color-on-primary: #fff;
+    --pf-color-accent: #16a34a; --pf-color-focus: #f97316;
+    --pf-radius-md: 10px; --pf-radius-lg: 14px;
+  }
+  :root[data-look="clarity"] main > header { text-align: center; align-items: center; margin-inline: auto; max-inline-size: 46rem; }
+  :root[data-look="clarity"] main > header form { margin-inline: auto; }
+  :root[data-look="clarity"] h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+  :root[data-look="clarity"] button, :root[data-look="clarity"] .button { font-weight: 700; font-size: 1.05rem; padding-inline: 1.4rem; box-shadow: 0 8px 20px rgb(249 115 22 / .35); }
+  :root[data-look="clarity"] .badge { color: #16a34a; border-color: #bbf7d0; background: #f0fdf4; }
+  :root[data-look="clarity"] .card { box-shadow: 0 1px 3px rgb(15 23 42 / .08); }
+
+  /* split: copy on white at left, a saturated brand panel at right, one indigo button */
+  :root[data-look="split"] {
+    color-scheme: light;
+    --pf-font-sans: "Inter", system-ui, sans-serif;
+    --pf-color-canvas: #fff; --pf-color-surface: #fff; --pf-color-surface-raised: #eef2ff;
+    --pf-color-ink: #111827; --pf-color-ink-muted: #4b5563; --pf-color-border: #e5e7eb;
+    --pf-color-primary: #4f46e5; --pf-color-primary-hover: #4338ca; --pf-color-on-primary: #fff;
+    --pf-color-accent: #4f46e5; --pf-color-focus: #4f46e5;
+    --pf-radius-md: 8px; --pf-radius-lg: 12px;
+  }
+  :root[data-look="split"] body { background: linear-gradient(90deg, #fff 0 58%, #4f46e5 58% 100%) fixed; }
+  :root[data-look="split"] body::before {
+    content: ""; position: fixed; inset: 0 0 0 58%; z-index: -1; pointer-events: none;
+    background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / .25) 0 8rem, transparent 8rem), radial-gradient(circle at 70% 75%, rgb(255 255 255 / .12) 0 12rem, transparent 12rem);
+  }
+  :root[data-look="split"] main > header { max-inline-size: 52%; }
+  :root[data-look="split"] h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); font-weight: 800; letter-spacing: -.03em; }
+  :root[data-look="split"] .card { box-shadow: 0 10px 30px rgb(17 24 39 / .12); }
+  @media (max-width: 52rem) {
+    :root[data-look="split"] body { background: linear-gradient(#fff 0 70%, #4f46e5 70%) fixed; }
+    :root[data-look="split"] body::before { display: none; }
+    :root[data-look="split"] main > header { max-inline-size: none; }
+  }
+
+  /* midnight: dark SaaS launch. Faint grid, a glowing violet CTA, social-proof friendly */
+  :root[data-look="midnight"] {
+    color-scheme: dark;
+    --pf-font-sans: "Inter", system-ui, sans-serif;
+    --pf-color-canvas: #08090a; --pf-color-surface: #111214; --pf-color-surface-raised: #17181b;
+    --pf-color-ink: #f7f8f8; --pf-color-ink-muted: #8a8f98; --pf-color-border: #23252a;
+    --pf-color-primary: #7c5cff; --pf-color-primary-hover: #9278ff; --pf-color-on-primary: #fff;
+    --pf-color-accent: #a78bfa; --pf-color-focus: #a78bfa;
+    --pf-radius-md: 10px; --pf-radius-lg: 14px;
+  }
+  :root[data-look="midnight"] body { background: radial-gradient(50rem 22rem at 50% -6rem, rgb(124 92 255 / .35), transparent 70%), linear-gradient(rgb(255 255 255 / .03) 1px, transparent 1px) 0 0 / 100% 48px, linear-gradient(90deg, rgb(255 255 255 / .03) 1px, transparent 1px) 0 0 / 48px 100%, #08090a; }
+  :root[data-look="midnight"] h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 600; letter-spacing: -.04em; background: linear-gradient(180deg, #fff 30%, #8a8f98); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  :root[data-look="midnight"] button, :root[data-look="midnight"] .button { box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 0 24px rgb(124 92 255 / .55); }
+  :root[data-look="midnight"] .badge { background: rgb(124 92 255 / .12); border-color: rgb(124 92 255 / .4); color: #c4b5fd; }
+
+  /* urgency: limited-launch energy. Black on yellow, a red badge, a pulsing CTA */
+  :root[data-look="urgency"] {
+    color-scheme: light;
+    --pf-font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+    --pf-color-canvas: #fff8db; --pf-color-surface: #fff; --pf-color-surface-raised: #fff;
+    --pf-color-ink: #111; --pf-color-ink-muted: #3f3f3f; --pf-color-border: #111;
+    --pf-color-primary: #e11d48; --pf-color-primary-hover: #be123c; --pf-color-on-primary: #fff;
+    --pf-color-accent: #e11d48; --pf-color-focus: #111;
+    --pf-radius-md: 6px; --pf-radius-lg: 8px;
+  }
+  :root[data-look="urgency"] body { background: linear-gradient(#ffd400 0 6px, transparent 6px), #fff8db; }
+  :root[data-look="urgency"] h1 { font-size: clamp(2.6rem, 7.5vw, 5rem); font-weight: 900; letter-spacing: -.035em; text-transform: uppercase; }
+  :root[data-look="urgency"] .badge { background: #e11d48; color: #fff; border-color: #e11d48; text-transform: uppercase; letter-spacing: .08em; }
+  :root[data-look="urgency"] .badge::before { content: "\25CF  "; }
+  :root[data-look="urgency"] button, :root[data-look="urgency"] .button { font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+  :root[data-look="urgency"] .card { border: 2px solid #111; box-shadow: 6px 6px 0 #ffd400; }
+
+  /* ===== Gallery ===================================================== */
+
+  /* whitecube: a contemporary gallery. White walls, wide margins, small captions */
+  :root[data-look="whitecube"] {
+    color-scheme: light;
+    --pf-font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --pf-color-canvas: #fff; --pf-color-surface: #fff; --pf-color-surface-raised: #fafafa;
+    --pf-color-ink: #111; --pf-color-ink-muted: #8a8a8a; --pf-color-border: #ececec;
+    --pf-color-primary: #111; --pf-color-primary-hover: #333; --pf-color-on-primary: #fff;
+    --pf-color-accent: #111; --pf-color-focus: #111;
+    --pf-radius-sm: 0; --pf-radius-md: 0; --pf-radius-lg: 0;
+  }
+  :root[data-look="whitecube"] h1 { font-weight: 300; letter-spacing: .02em; font-size: clamp(2.2rem, 5vw, 3.6rem); }
+  :root[data-look="whitecube"] .card { border: 0; box-shadow: none; padding: 0; background: transparent; }
+  :root[data-look="whitecube"] figure img, :root[data-look="whitecube"] figure > :first-child { box-shadow: 0 30px 60px -30px rgb(0 0 0 / .35); }
+  :root[data-look="whitecube"] figcaption { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #8a8a8a; }
+  :root[data-look="whitecube"] .badge { border: 0; padding: 0; color: #8a8a8a; letter-spacing: .2em; text-transform: uppercase; }
+
+  /* darkroom: photography. Near-black, work lit from above, red safelight accents */
+  :root[data-look="darkroom"] {
+    color-scheme: dark;
+    --pf-font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --pf-color-canvas: #0a0a0a; --pf-color-surface: #121212; --pf-color-surface-raised: #1a1a1a;
+    --pf-color-ink: #ededed; --pf-color-ink-muted: #8d8d8d; --pf-color-border: #262626;
+    --pf-color-primary: #ff3b30; --pf-color-primary-hover: #ff6259; --pf-color-on-primary: #fff;
+    --pf-color-accent: #ff3b30; --pf-color-focus: #ff3b30;
+    --pf-radius-sm: 0; --pf-radius-md: 2px; --pf-radius-lg: 2px;
+  }
+  :root[data-look="darkroom"] body { background: radial-gradient(60rem 30rem at 50% -10rem, rgb(255 59 48 / .14), transparent 70%), #0a0a0a; }
+  :root[data-look="darkroom"] h1 { font-weight: 200; letter-spacing: .12em; text-transform: uppercase; }
+  :root[data-look="darkroom"] figure > :first-child { box-shadow: 0 0 0 1px #262626, 0 0 60px rgb(255 255 255 / .06); }
+  :root[data-look="darkroom"] figcaption { color: #8d8d8d; font-size: .8rem; }
+  :root[data-look="darkroom"] .card { background: #0f0f0f; }
+
+  /* polaroid: instant photos pinned to cork, handwritten captions */
+  :root[data-look="polaroid"] {
+    color-scheme: light;
+    --pf-font-sans: "Segoe Print", "Bradley Hand", "Marker Felt", "Comic Neue", cursive;
+    --pf-color-canvas: #c8a26b; --pf-color-surface: #fdfcf7; --pf-color-surface-raised: #fff;
+    --pf-color-ink: #2b2118; --pf-color-ink-muted: #5c4a38; --pf-color-border: #e7e1d3;
+    --pf-color-primary: #2b2118; --pf-color-primary-hover: #4a3a2a; --pf-color-on-primary: #fdfcf7;
+    --pf-color-accent: #c0392b; --pf-color-focus: #c0392b;
+    --pf-radius-sm: 2px; --pf-radius-md: 2px; --pf-radius-lg: 2px;
+  }
+  :root[data-look="polaroid"] body { background: radial-gradient(#b48c55 1px, transparent 1.5px) 0 0 / 7px 7px, radial-gradient(#d9b67f 1px, transparent 1.5px) 3px 4px / 9px 9px, #c8a26b; }
+  :root[data-look="polaroid"] h1 { color: #fdfcf7; text-shadow: 2px 2px 0 #2b2118; }
+  :root[data-look="polaroid"] .card, :root[data-look="polaroid"] figure { background: #fdfcf7; padding: .8rem .8rem 2.6rem; border: 0; box-shadow: 0 10px 18px rgb(0 0 0 / .3); }
+  :root[data-look="polaroid"] .grid > :nth-child(odd) { rotate: -1.6deg; }
+  :root[data-look="polaroid"] .grid > :nth-child(even) { rotate: 1.3deg; }
+  :root[data-look="polaroid"] .grid > :nth-child(3n) { rotate: -.6deg; }
+  :root[data-look="polaroid"] figcaption { text-align: center; font-size: 1.05rem; }
+
+  /* ===== Shop ======================================================== */
+
+  /* storefront: a clean store. Product tiles, prices in bold, a green buy button */
+  :root[data-look="storefront"] {
+    color-scheme: light;
+    --pf-font-sans: "Inter", system-ui, sans-serif;
+    --pf-color-canvas: #f6f6f4; --pf-color-surface: #fff; --pf-color-surface-raised: #fff;
+    --pf-color-ink: #1a1a1a; --pf-color-ink-muted: #6b6b6b; --pf-color-border: #e6e6e2;
+    --pf-color-primary: #008060; --pf-color-primary-hover: #006e52; --pf-color-on-primary: #fff;
+    --pf-color-accent: #d72c0d; --pf-color-focus: #008060;
+    --pf-radius-md: 10px; --pf-radius-lg: 14px;
+  }
+  :root[data-look="storefront"] h1 { font-weight: 700; letter-spacing: -.02em; }
+  :root[data-look="storefront"] .card { border: 1px solid #e6e6e2; box-shadow: none; transition: box-shadow var(--pf-transition-fast); }
+  :root[data-look="storefront"] .card:hover { box-shadow: 0 8px 24px rgb(0 0 0 / .08); }
+  :root[data-look="storefront"] [data-price]:not(button) { font-weight: 700; font-size: 1.1rem; }
+  :root[data-look="storefront"] s { color: #6b6b6b; }
+
+  /* boutique: luxury. Ivory and black, spaced capitals, a thin gold line */
+  :root[data-look="boutique"] {
+    color-scheme: light;
+    --pf-font-sans: "Didot", "Bodoni 72", "Playfair Display", Georgia, serif;
+    --pf-color-canvas: #f7f3ec; --pf-color-surface: #f7f3ec; --pf-color-surface-raised: #fff;
+    --pf-color-ink: #0d0d0d; --pf-color-ink-muted: #6f675c; --pf-color-border: #b8a27a;
+    --pf-color-primary: #0d0d0d; --pf-color-primary-hover: #2a2a2a; --pf-color-on-primary: #f7f3ec;
+    --pf-color-accent: #b8a27a; --pf-color-focus: #b8a27a;
+    --pf-radius-sm: 0; --pf-radius-md: 0; --pf-radius-lg: 0;
+  }
+  :root[data-look="boutique"] h1 { font-weight: 400; letter-spacing: .3em; text-transform: uppercase; font-size: clamp(2rem, 5vw, 3.4rem); text-align: center; }
+  :root[data-look="boutique"] main > header { text-align: center; align-items: center; border-block: 1px solid #b8a27a; padding-block: 2rem; }
+  :root[data-look="boutique"] .card { border: 0; background: transparent; box-shadow: none; text-align: center; }
+  :root[data-look="boutique"] button, :root[data-look="boutique"] .button { letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; font-family: "Helvetica Neue", Arial, sans-serif; }
+  :root[data-look="boutique"] .badge { border: 0; color: #b8a27a; letter-spacing: .3em; text-transform: uppercase; }
+
+  /* market: creator shop. Pink and yellow, chunky borders, sticker badges */
+  :root[data-look="market"] {
+    color-scheme: light;
+    --pf-font-sans: "Mabry", "Inter", system-ui, sans-serif;
+    --pf-color-canvas: #ff90e8; --pf-color-surface: #fff; --pf-color-surface-raised: #fff;
+    --pf-color-ink: #000; --pf-color-ink-muted: #222; --pf-color-border: #000;
+    --pf-color-primary: #ffc900; --pf-color-primary-hover: #ffd83d; --pf-color-on-primary: #000;
+    --pf-color-accent: #23a094; --pf-color-focus: #000;
+    --pf-radius-sm: 4px; --pf-radius-md: 6px; --pf-radius-lg: 8px;
+  }
+  :root[data-look="market"] h1 { font-weight: 800; letter-spacing: -.03em; }
+  :root[data-look="market"] .card { border: 2px solid #000; box-shadow: 4px 4px 0 #000; }
+  :root[data-look="market"] button, :root[data-look="market"] .button { border: 2px solid #000; box-shadow: 3px 3px 0 #000; font-weight: 700; }
+  :root[data-look="market"] .badge { background: #23a094; color: #fff; border: 2px solid #000; rotate: -3deg; }
+  :root[data-look="market"] [data-price]:not(button) { display: inline-block; padding: .1em .5em; background: #ff90e8; border: 2px solid #000; clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%); font-weight: 800; }
+
   @media (prefers-reduced-motion: no-preference) {
     :root[data-look="neon"] h1 { animation: pf-look-flicker 6s infinite; }
     :root[data-look="terminal"] h1::after, :root[data-look="amber"] h1::after { animation: pf-look-blink 1.05s steps(1) infinite; }
@@ -363,6 +545,7 @@
     :root[data-look="geocities"] [data-look-marquee] > * { animation: pf-look-marquee 14s linear infinite; }
     :root[data-look="geocities"] .badge { animation: pf-look-blink 1s steps(1) infinite; }
     :root[data-look="bbs"] h1::after, :root[data-look="minitel"] .badge { animation: pf-look-blink 1.2s steps(1) infinite; }
+    :root[data-look="urgency"] main > header button { animation: pf-look-pulse 1.8s ease-in-out infinite; }
     :root[data-look="glass"] body { animation: pf-look-aurora 18s ease-in-out infinite alternate; background-size: 140% 140%; }
   }
 }

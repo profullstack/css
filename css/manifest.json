@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "@profullstack/css",
-  "contractVersion": "1.4.0",
+  "contractVersion": "1.5.0",
   "description": "A semantic-first CSS contract for people and code-generating agents.",
   "entrypoints": {
     "default": "@profullstack/css",
@@ -452,13 +452,25 @@
       "swiss": "International Typographic Style: Helvetica, red edge bar, faint 12-column grid, tight lowercase headline.",
       "brutalist": "Yellow page, giant outlined uppercase type, black borders, hard offset shadows.",
       "glass": "Aurora gradient mesh, frosted translucent cards, gradient headline, pill buttons.",
-      "bento": "Keynote style: soft gray page, rounded tiles, first tile dark with gradient heading."
+      "bento": "Keynote style: soft gray page, rounded tiles, first tile dark with gradient heading.",
+      "clarity": "High converting: white, centered hero, one huge benefit headline, orange CTA with shadow, green trust badge.",
+      "split": "High converting: copy on white at left, saturated indigo brand panel at right (stacks on narrow screens).",
+      "midnight": "High converting: dark SaaS, faint grid and violet glow, gradient headline, glowing CTA.",
+      "urgency": "High converting: cream and yellow, red live badge, uppercase CTA that pulses.",
+      "whitecube": "Gallery: white walls, light display type, figures with deep soft shadow, small-caps captions.",
+      "darkroom": "Gallery: near-black, red safelight glow, thin uppercase headline.",
+      "polaroid": "Gallery: cork board, cards and figures as tilted instant photos, handwritten captions.",
+      "storefront": "Shop: clean product tiles, hover lift, bold [data-price], green buy button, <s> was-price.",
+      "boutique": "Shop: luxury ivory and black, spaced serif capitals, gold rules, centered.",
+      "market": "Shop: creator store, pink page, yellow buttons, black borders and offset shadows, price tags."
     },
     "hooks": {
       "[data-look-marquee]": "A scrolling banner; shown only by looks that use it (geocities). Put the text in one child element.",
-      "canvas[data-look-fx]": "A fixed background canvas for a look's script effect (matrix rain)."
+      "canvas[data-look-fx]": "A fixed background canvas for a look's script effect (matrix rain).",
+      "[data-price]": "A price; shop looks style it.",
+      "figure/figcaption": "Gallery looks frame figures and captions."
     },
-    "notes": "A look re-points the --pf-* tokens, so components follow; it forces its own color-scheme and ignores data-theme. Motion stops under prefers-reduced-motion.",
+    "notes": "A look re-points the --pf-* tokens, so components follow; it forces its own color-scheme and ignores data-theme. Motion stops under prefers-reduced-motion. High converting looks are meant to be A/B tested against each other (@profullstack/abtest); shop looks pair with @profullstack/cart.",
     "categories": {
       "Retro screens": [
         "neon",
@@ -482,6 +494,22 @@
         "brutalist",
         "glass",
         "bento"
+      ],
+      "High converting": [
+        "clarity",
+        "split",
+        "midnight",
+        "urgency"
+      ],
+      "Gallery": [
+        "whitecube",
+        "darkroom",
+        "polaroid"
+      ],
+      "Shop": [
+        "storefront",
+        "boutique",
+        "market"
       ]
     }
   }

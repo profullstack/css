@@ -1,6 +1,6 @@
 {
   "name": "@profullstack/css",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "A semantic, agent-friendly CSS foundation for real interfaces, with widgets and a TV mode.",
   "license": "MIT",
   "type": "module",

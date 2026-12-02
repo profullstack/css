@@ -201,5 +201,15 @@ Whole-page art directions for launch pages, landing pages and anything that shou
 | `brutalist` | giant outlined type, hard shadows, yellow page |
 | `glass` | aurora mesh, frosted cards, gradient type |
 | `bento` | keynote tiles, gradient headline |
+| `clarity` | high converting: centered hero, orange CTA |
+| `split` | high converting: copy left, brand panel right |
+| `midnight` | high converting: dark SaaS, glowing CTA |
+| `urgency` | high converting: yellow, red badge, pulsing CTA |
+| `whitecube` | gallery: white walls, small captions |
+| `darkroom` | gallery: near-black, red safelight |
+| `polaroid` | gallery: instant photos on cork |
+| `storefront` | shop: clean tiles, green buy button (pairs with @profullstack/cart) |
+| `boutique` | shop: luxury ivory, spaced capitals |
+| `market` | shop: pink and yellow creator store |
 
-A look re-points the `--pf-*` tokens, so every component follows; it sets its own `color-scheme`, and all motion stops under `prefers-reduced-motion`. See `examples/looks.html`.
+A look re-points the `--pf-*` tokens, so every component follows; it sets its own `color-scheme`, and all motion stops under `prefers-reduced-motion`. See `examples/looks.html`, `examples/gallery.html` and `examples/shop.html`. Pick between the high converting looks with an A/B test (`@profullstack/abtest`), not by taste.
