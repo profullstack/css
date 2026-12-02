@@ -15,14 +15,14 @@
         <p><span class="badge">Opt-in · @profullstack/css/looks</span></p>
         <h1>Pick a look</h1>
         <p class="muted prose">One attribute on <code>&lt;html&gt;</code> re-points every token. The cards, form, table and badges below are the same markup in every look.</p>
-        <fieldset class="segmented" aria-label="Look">
-          <label><input type="radio" name="look" value="neon" checked> neon</label>
-          <label><input type="radio" name="look" value="matrix"> matrix</label>
-          <label><input type="radio" name="look" value="terminal"> terminal</label>
-          <label><input type="radio" name="look" value="amber"> amber</label>
-          <label><input type="radio" name="look" value="synthwave"> synthwave</label>
-          <label><input type="radio" name="look" value="geocities"> geocities</label>
-          <label><input type="radio" name="look" value="vaporwave"> vaporwave</label>
+        <fieldset class="stack" data-space="sm"><legend>Retro screens</legend>
+          <div class="segmented"><label><input type="radio" name="look" value="neon" checked> neon</label><label><input type="radio" name="look" value="matrix"> matrix</label><label><input type="radio" name="look" value="terminal"> terminal</label><label><input type="radio" name="look" value="amber"> amber</label><label><input type="radio" name="look" value="synthwave"> synthwave</label><label><input type="radio" name="look" value="geocities"> geocities</label><label><input type="radio" name="look" value="vaporwave"> vaporwave</label></div>
+        </fieldset>
+        <fieldset class="stack" data-space="sm"><legend>80s/90s walled gardens</legend>
+          <div class="segmented"><label><input type="radio" name="look" value="prodigy"> prodigy</label><label><input type="radio" name="look" value="aol"> aol</label><label><input type="radio" name="look" value="compuserve"> compuserve</label><label><input type="radio" name="look" value="bbs"> bbs</label><label><input type="radio" name="look" value="minitel"> minitel</label></div>
+        </fieldset>
+        <fieldset class="stack" data-space="sm"><legend>Modern magazine</legend>
+          <div class="segmented"><label><input type="radio" name="look" value="editorial"> editorial</label><label><input type="radio" name="look" value="swiss"> swiss</label><label><input type="radio" name="look" value="brutalist"> brutalist</label><label><input type="radio" name="look" value="glass"> glass</label><label><input type="radio" name="look" value="bento"> bento</label></div>
         </fieldset>
       </header>
       <div class="grid" data-columns="2">
@@ -46,15 +46,25 @@
       </div>
       <table>
         <caption>Looks</caption>
-        <thead><tr><th>Look</th><th>Era</th><th>Signature</th></tr></thead>
+        <thead><tr><th>Look</th><th>Category</th><th>Era</th><th>Signature</th></tr></thead>
         <tbody>
-          <tr><td>neon</td><td>night city</td><td>glowing tubes, flicker</td></tr>
-          <tr><td>matrix</td><td>1999</td><td>green rain canvas</td></tr>
-          <tr><td>terminal</td><td>any shell</td><td>$ prompt, block cursor</td></tr>
-          <tr><td>amber</td><td>1983</td><td>phosphor + scanlines</td></tr>
-          <tr><td>synthwave</td><td>1986</td><td>sunset, grid floor</td></tr>
-          <tr><td>geocities</td><td>1997</td><td>stars, marquee, under construction</td></tr>
-          <tr><td>vaporwave</td><td>1995</td><td>pastel window chrome</td></tr>
+          <tr><td>neon</td><td>Retro screens</td><td>night city</td><td>glowing tubes, flicker</td></tr>
+          <tr><td>matrix</td><td>Retro screens</td><td>1999</td><td>green rain canvas</td></tr>
+          <tr><td>terminal</td><td>Retro screens</td><td>any shell</td><td>$ prompt, block cursor</td></tr>
+          <tr><td>amber</td><td>Retro screens</td><td>1983</td><td>phosphor + scanlines</td></tr>
+          <tr><td>synthwave</td><td>Retro screens</td><td>1986</td><td>sunset, grid floor</td></tr>
+          <tr><td>geocities</td><td>Retro screens</td><td>1997</td><td>stars, marquee, under construction</td></tr>
+          <tr><td>vaporwave</td><td>Retro screens</td><td>1995</td><td>pastel window chrome</td></tr>
+          <tr><td>prodigy</td><td>80s/90s walled gardens</td><td>1990</td><td>navy screen, NAPLPS blocks, command bar</td></tr>
+          <tr><td>aol</td><td>80s/90s walled gardens</td><td>1996</td><td>teal desktop, gray chrome, You've Got Mail</td></tr>
+          <tr><td>compuserve</td><td>80s/90s walled gardens</td><td>1991</td><td>DOS CIM blue screen, double-line boxes</td></tr>
+          <tr><td>bbs</td><td>80s/90s walled gardens</td><td>1993</td><td>ANSI shading, cyan and magenta, dial-up menu</td></tr>
+          <tr><td>minitel</td><td>80s/90s walled gardens</td><td>1982</td><td>French videotex, 8 colors, 3615</td></tr>
+          <tr><td>editorial</td><td>Modern magazine</td><td>print</td><td>serif italic, drop cap, red kicker</td></tr>
+          <tr><td>swiss</td><td>Modern magazine</td><td>1957</td><td>Helvetica, red bar, 12-column grid</td></tr>
+          <tr><td>brutalist</td><td>Modern magazine</td><td>now</td><td>giant outlined type, hard shadows</td></tr>
+          <tr><td>glass</td><td>Modern magazine</td><td>now</td><td>aurora mesh, frosted cards</td></tr>
+          <tr><td>bento</td><td>Modern magazine</td><td>keynote</td><td>rounded tiles, gradient headline</td></tr>
         </tbody>
       </table>
     </main>
