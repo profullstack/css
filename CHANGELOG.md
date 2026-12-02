@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 — 2026-12-02
+
+Ten more looks in three new categories (27 in all).
+
+- High converting: `clarity`, `split`, `midnight`, `urgency`. Built on landing-page conversion basics; A/B test them against each other with `@profullstack/abtest`.
+- Gallery: `whitecube`, `darkroom`, `polaroid` (style `<figure>`/`<figcaption>`).
+- Shop: `storefront`, `boutique`, `market` (style `[data-price]`, pair with `@profullstack/cart`).
+- New examples: `gallery.html`, `shop.html` (a working cart from `@profullstack/cart`). Manifest contract 1.5.0.
+
 ## 0.5.0 — 2026-12-02
 
 Ten more looks, in two new categories (17 in all).

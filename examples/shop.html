@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-look="storefront">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shop — @profullstack/css looks + @profullstack/cart</title>
+    <link rel="stylesheet" href="../css/profullstack.css">
+    <link rel="stylesheet" href="../css/looks.css">
+  </head>
+  <body>
+    <main class="container stack" data-space="lg" style="padding-block: clamp(2rem, 6vw, 5rem)">
+      <header class="stack">
+        <div class="cluster" data-justify="between"><p><span class="badge">Free shipping over $50</span></p><cart-button></cart-button></div>
+        <h1>The Supply Shop</h1>
+        <p class="muted prose">A working cart from <a href="https://www.npmjs.com/package/@profullstack/cart">@profullstack/cart</a>. In a real shop, checkout posts the cart to your server, which prices it from the catalog and opens a CoinPay checkout.</p>
+        <fieldset class="stack" data-space="sm"><legend>High converting</legend><div class="segmented"><label><input type="radio" name="look" value="clarity"> clarity</label><label><input type="radio" name="look" value="split"> split</label><label><input type="radio" name="look" value="midnight"> midnight</label><label><input type="radio" name="look" value="urgency"> urgency</label></div></fieldset><fieldset class="stack" data-space="sm"><legend>Shop</legend><div class="segmented"><label><input type="radio" name="look" value="storefront" checked> storefront</label><label><input type="radio" name="look" value="boutique"> boutique</label><label><input type="radio" name="look" value="market"> market</label></div></fieldset>
+      </header>
+      <section class="grid" data-columns="3" aria-label="Products"><article class="card stack"><div style="aspect-ratio:1;background:linear-gradient(135deg,#111,#444);border-radius:var(--pf-radius-md)" role="img" aria-label="Black tee"></div><h3>Black tee</h3><p><span data-price>$25.00</span></p><button data-cart-add data-id="tee-black" data-name="Black tee" data-price="25.00">Add to cart</button></article><article class="card stack"><div style="aspect-ratio:1;background:linear-gradient(135deg,#d6d3d1,#a8a29e);border-radius:var(--pf-radius-md)" role="img" aria-label="Ash hoodie"></div><h3>Ash hoodie</h3><p><span data-price>$58.00</span> <s>$72.00</s></p><button data-cart-add data-id="hoodie-ash" data-name="Ash hoodie" data-price="58.00">Add to cart</button></article><article class="card stack"><div style="aspect-ratio:1;background:linear-gradient(135deg,#f97316,#ea580c);border-radius:var(--pf-radius-md)" role="img" aria-label="Signal cap"></div><h3>Signal cap</h3><p><span data-price>$22.00</span></p><button data-cart-add data-id="cap-orange" data-name="Signal cap" data-price="22.00">Add to cart</button></article><article class="card stack"><div style="aspect-ratio:1;background:linear-gradient(135deg,#65a30d,#365314);border-radius:var(--pf-radius-md)" role="img" aria-label="Moss mug"></div><h3>Moss mug</h3><p><span data-price>$16.00</span></p><button data-cart-add data-id="mug-moss" data-name="Moss mug" data-price="16.00">Add to cart</button></article><article class="card stack"><div style="aspect-ratio:1;background:linear-gradient(135deg,#1e3a8a,#0ea5e9);border-radius:var(--pf-radius-md)" role="img" aria-label="Ink tote"></div><h3>Ink tote</h3><p><span data-price>$19.00</span></p><button data-cart-add data-id="tote-ink" data-name="Ink tote" data-price="19.00">Add to cart</button></article><article class="card stack"><div style="aspect-ratio:1;background:conic-gradient(#f0abfc,#22d3ee,#fde68a,#f0abfc);border-radius:var(--pf-radius-md)" role="img" aria-label="Sticker pack"></div><h3>Sticker pack</h3><p><span data-price>$6.00</span></p><button data-cart-add data-id="sticker-pack" data-name="Sticker pack" data-price="6.00">Add to cart</button></article></section>
+      <p><a href="looks.html">All looks</a> · <a href="gallery.html">Gallery</a></p>
+    </main>
+    <cart-drawer email></cart-drawer>
+    <script type="module" src="examples.js"></script>
+    <script type="module" src="https://unpkg.com/@profullstack/cart@0.1/src/index.js"></script>
+  </body>
+</html>
