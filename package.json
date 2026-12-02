@@ -1,6 +1,6 @@
 {
   "name": "@profullstack/css",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "A semantic, agent-friendly CSS foundation for real interfaces, with widgets and a TV mode.",
   "license": "MIT",
   "type": "module",
@@ -34,7 +34,8 @@
     "./tokens": "./css/tokens.css",
     "./manifest": "./css/manifest.json",
     "./platform": "./css/platform.css",
-    "./widgets": "./css/widgets.css"
+    "./widgets": "./css/widgets.css",
+    "./looks": "./css/looks.css"
   },
   "keywords": [
     "css",

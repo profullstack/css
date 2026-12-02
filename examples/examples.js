@@ -205,3 +205,43 @@ for (const list of $$('.inbox > section')) {
     if (subject && heading) heading.textContent = subject;
   });
 }
+
+// 10. Looks: matrix rain into canvas[data-look-fx] while data-look="matrix".
+//     One still frame under prefers-reduced-motion. Returns a stop function.
+export function startMatrixRain(canvas = document.querySelector('canvas[data-look-fx]')) {
+  if (!canvas) return () => {};
+  const ctx = canvas.getContext('2d');
+  const glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789ABCDEF<>/$#';
+  const size = 16;
+  let drops = [];
+  const resize = () => {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    drops = Array.from({ length: Math.ceil(canvas.width / size) }, () => Math.random() * -50);
+  };
+  const frame = () => {
+    if (document.documentElement.dataset.look !== 'matrix') return ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(0,0,0,0.08)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = `${size}px monospace`;
+    drops.forEach((y, i) => {
+      ctx.fillStyle = Math.random() > 0.975 ? '#d7ffe0' : '#00ff41';
+      ctx.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * size, y * size);
+      drops[i] = y * size > canvas.height && Math.random() > 0.975 ? 0 : y + 1;
+    });
+  };
+  resize();
+  addEventListener('resize', resize);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let i = 0; i < 80; i++) frame();
+    return () => removeEventListener('resize', resize);
+  }
+  const t = setInterval(frame, 55);
+  return () => { clearInterval(t); removeEventListener('resize', resize); };
+}
+
+// 11. Look switch: radios named "look" set data-look on <html>.
+for (const radio of $$('input[name="look"]')) {
+  radio.addEventListener('change', () => { document.documentElement.dataset.look = radio.value; });
+}
+if (document.querySelector('canvas[data-look-fx]')) startMatrixRain();

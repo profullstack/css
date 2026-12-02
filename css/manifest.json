@@ -1,14 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "@profullstack/css",
-  "contractVersion": "1.2.0",
+  "contractVersion": "1.3.0",
   "description": "A semantic-first CSS contract for people and code-generating agents.",
   "entrypoints": {
     "default": "@profullstack/css",
     "tokens": "@profullstack/css/tokens",
     "manifest": "@profullstack/css/manifest",
     "platform": "@profullstack/css/platform",
-    "widgets": "@profullstack/css/widgets"
+    "widgets": "@profullstack/css/widgets",
+    "looks": "@profullstack/css/looks"
   },
   "agentGuide": "AGENTS.md",
   "principles": [
@@ -191,7 +192,7 @@
         "--pf-scroller-inset"
       ],
       "frame": "Wrap in .scroller-frame with <button data-scroll=\"prev\"> and <button data-scroll=\"next\"> (tabindex=\"-1\"); the app pages the scroller with scrollBy() and disables an arrow at its end.",
-      "example": "<div class=\"scroller-frame\"><button type=\"button\" data-scroll=\"prev\" aria-label=\"Previous\" tabindex=\"-1\">‹</button><ul class=\"scroller\" role=\"list\" aria-label=\"Products\"><li><a class=\"tile\" href=\"/p/1\"><img src=\"/p1.jpg\" alt=\"\"><strong>Item</strong></a></li></ul><button type=\"button\" data-scroll=\"next\" aria-label=\"Next\" tabindex=\"-1\">›</button></div>",
+      "example": "<div class=\"scroller-frame\"><button type=\"button\" data-scroll=\"prev\" aria-label=\"Previous\" tabindex=\"-1\">\u2039</button><ul class=\"scroller\" role=\"list\" aria-label=\"Products\"><li><a class=\"tile\" href=\"/p/1\"><img src=\"/p1.jpg\" alt=\"\"><strong>Item</strong></a></li></ul><button type=\"button\" data-scroll=\"next\" aria-label=\"Next\" tabindex=\"-1\">\u203a</button></div>",
       "behavior": "Keyboard, D-pad and touch scroll it natively by moving focus between focusable items. Edges fade where scroll-driven animations exist."
     },
     "tile": {
@@ -203,19 +204,19 @@
         ]
       },
       "rule": "A focusable <a> or <button>; its first child is the art (img or span), then a title and meta. The art zooms and rings on focus.",
-      "example": "<a class=\"tile\" href=\"/watch/1\" data-shape=\"poster\"><img src=\"/poster.jpg\" alt=\"\"><strong>Title</strong><small>S1 · E2</small></a>"
+      "example": "<a class=\"tile\" href=\"/watch/1\" data-shape=\"poster\"><img src=\"/poster.jpg\" alt=\"\"><strong>Title</strong><small>S1 \u00b7 E2</small></a>"
     },
     "iconButton": {
       "class": "icon-button",
       "attributes": {
         "data-count": "number shown as a bubble; also put it in aria-label"
       },
-      "example": "<button type=\"button\" class=\"icon-button\" aria-label=\"Cart, 3 items\" data-count=\"3\" popovertarget=\"cart\"><svg aria-hidden=\"true\">…</svg></button>"
+      "example": "<button type=\"button\" class=\"icon-button\" aria-label=\"Cart, 3 items\" data-count=\"3\" popovertarget=\"cart\"><svg aria-hidden=\"true\">\u2026</svg></button>"
     },
     "menu": {
       "class": "menu",
       "rule": "A <ul class=\"menu\"> of <li><a>, <li><button> or <li><label>; <hr> separates groups, <li><small> labels a group, <kbd> or .badge sits at the row end, aria-current marks the active item. Usually inside [popover] or <dialog>.",
-      "example": "<div id=\"account\" popover data-anchor><ul class=\"menu\"><li><a href=\"/settings\">Settings<kbd>⌘,</kbd></a></li><hr><li><button type=\"button\" data-variant=\"danger\">Sign out</button></li></ul></div>"
+      "example": "<div id=\"account\" popover data-anchor><ul class=\"menu\"><li><a href=\"/settings\">Settings<kbd>\u2318,</kbd></a></li><hr><li><button type=\"button\" data-variant=\"danger\">Sign out</button></li></ul></div>"
     },
     "media": {
       "class": "media",
@@ -223,7 +224,7 @@
         "data-truncate": "one line per body line"
       },
       "rule": "Three children: art (.thumb or .avatar), body, aside. Cart lines, messages, notifications, results.",
-      "example": "<li class=\"media\"><span class=\"thumb\">…</span><div><strong>Studio headphones</strong><small>Qty 1</small></div><span>$189</span></li>"
+      "example": "<li class=\"media\"><span class=\"thumb\">\u2026</span><div><strong>Studio headphones</strong><small>Qty 1</small></div><span>$189</span></li>"
     },
     "thumb": {
       "class": "thumb",
@@ -255,7 +256,7 @@
         }
       },
       "rule": "A picker puts a <button> in each day cell; the app sets aria-pressed and fills the input. data-view=\"month\" is a display: each <td> holds a <time> and .event chips.",
-      "example": "<table class=\"calendar\"><caption>December 2026</caption><thead><tr><th scope=\"col\"><abbr title=\"Sunday\">Su</abbr></th>…</tr></thead><tbody><tr><td><button type=\"button\" aria-current=\"date\">2</button></td>…</tr></tbody></table>"
+      "example": "<table class=\"calendar\"><caption>December 2026</caption><thead><tr><th scope=\"col\"><abbr title=\"Sunday\">Su</abbr></th>\u2026</tr></thead><tbody><tr><td><button type=\"button\" aria-current=\"date\">2</button></td>\u2026</tr></tbody></table>"
     },
     "event": {
       "class": "event",
@@ -307,7 +308,7 @@
     },
     "pagination": {
       "class": "pagination",
-      "example": "<nav class=\"pagination\" aria-label=\"Pages\"><ul><li><a href=\"?p=1\" aria-current=\"page\">1</a></li><li><a href=\"?p=2\">2</a></li><li><span>…</span></li></ul></nav>"
+      "example": "<nav class=\"pagination\" aria-label=\"Pages\"><ul><li><a href=\"?p=1\" aria-current=\"page\">1</a></li><li><a href=\"?p=2\">2</a></li><li><span>\u2026</span></li></ul></nav>"
     },
     "steps": {
       "class": "steps",
@@ -349,7 +350,7 @@
     "rating": {
       "class": "rating",
       "rule": "Radios in reverse order (5 down to 1), each with an aria-label.",
-      "example": "<fieldset class=\"rating\" aria-label=\"Rating\"><input type=\"radio\" name=\"r\" value=\"5\" aria-label=\"5 stars\">…</fieldset>"
+      "example": "<fieldset class=\"rating\" aria-label=\"Rating\"><input type=\"radio\" name=\"r\" value=\"5\" aria-label=\"5 stars\">\u2026</fieldset>"
     },
     "dropzone": {
       "class": "dropzone",
@@ -430,5 +431,23 @@
       "attribute": "data-input=\"tv\" on <html>",
       "effect": "10-foot sizes, overscan-safe page inset, loud :focus rings (works without :focus-visible), zooming .tile focus, always-visible scroller arrows, highlighted shelf heading. TV browsers move focus with the D-pad; give every item a real link or button."
     }
+  },
+  "looks": {
+    "entrypoint": "@profullstack/css/looks (opt-in; import after @profullstack/css)",
+    "attribute": "data-look on the html element",
+    "values": {
+      "neon": "Pink and cyan neon tubes on black, flickering headline.",
+      "matrix": "Phosphor green monospace on black; pair with canvas[data-look-fx] + startMatrixRain() from examples/examples.js for the rain.",
+      "terminal": "A CLI session: monospace, $ prompt, blinking block cursor, window dots on cards.",
+      "amber": "1983 amber phosphor CRT with scanlines.",
+      "synthwave": "1980s sunset gradient, chrome italic headline, moving perspective grid floor.",
+      "geocities": "1990s GeoCities homepage: tiled stars, Comic Sans, bevelled buttons, blinking under-construction badges, [data-look-marquee] banner.",
+      "vaporwave": "Pastel 1995 desktop: window title bars on cards, hard drop shadows."
+    },
+    "hooks": {
+      "[data-look-marquee]": "A scrolling banner; shown only by looks that use it (geocities). Put the text in one child element.",
+      "canvas[data-look-fx]": "A fixed background canvas for a look's script effect (matrix rain)."
+    },
+    "notes": "A look re-points the --pf-* tokens, so components follow; it forces its own color-scheme and ignores data-theme. Motion stops under prefers-reduced-motion."
   }
 }

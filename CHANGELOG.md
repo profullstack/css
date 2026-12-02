@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 — 2026-12-02
+
+Looks: whole-page art directions, opt-in.
+
+- Add `css/looks.css` in a new `pf.looks` cascade layer (after platform, before utilities), exported as `@profullstack/css/looks` and NOT imported by default.
+- `data-look` on `<html>`: `neon`, `matrix`, `terminal`, `amber`, `synthwave`, `geocities`, `vaporwave`. Each re-points the `--pf-*` tokens so every component and widget follows, then adds its decoration (glow, scanlines, grid floor, star tiles, window chrome). Motion stops under `prefers-reduced-motion`.
+- Two hooks: `[data-look-marquee]` (the geocities banner) and `canvas[data-look-fx]` (background canvas; `startMatrixRain()` in `examples/examples.js` draws the matrix rain).
+- New example: `examples/looks.html`, one page with a look switcher.
+- Manifest contract 1.3.0 (`looks` section and entrypoint).
+
 ## 0.3.1 — 2026-12-02
 
 - New example: `examples/charts.html`, an analytics dashboard drawn with [@profullstack/charts](https://profullstack.com/charts/) 0.3 and laid out with the framework's cards, grid, badges, `.segmented` theme switch and tables. Charts 0.3 reads the `--pf-*` tokens, so light, dark and `data-theme` carry over with no extra CSS.
