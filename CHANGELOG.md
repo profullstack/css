@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 2026-12-02
+
+- New example: `examples/charts.html`, an analytics dashboard drawn with [@profullstack/charts](https://profullstack.com/charts/) 0.3 and laid out with the framework's cards, grid, badges, `.segmented` theme switch and tables. Charts 0.3 reads the `--pf-*` tokens, so light, dark and `data-theme` carry over with no extra CSS.
+- README: a "Charts" section.
+
 ## 0.3.0 — 2026-12-02
 
 Widgets layer and TV mode.

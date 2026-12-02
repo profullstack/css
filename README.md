@@ -139,6 +139,23 @@ Set `data-input="tv"` on `<html>` for a 10-foot interface: larger type and targe
 
 See `examples/widgets.html`, `examples/tv.html`, `examples/calendar.html` and `examples/inbox.html`.
 
+## Charts
+
+For charts, use [@profullstack/charts](https://profullstack.com/charts/) 0.3 or newer. It reads the `--pf-*` tokens (ink, muted ink, surface, border, focus, success and danger, radius and the sans font), so its charts match the page in light, dark and either `data-theme` with no extra CSS, and its canvas trading chart repaints when the theme changes. Put each chart in a `.card` and give its element a height.
+
+```html
+<article class="card stack">
+  <h2>Revenue</h2>
+  <div id="revenue" style="min-height: 220px"></div>
+</article>
+<script type="module">
+  import $ from 'https://unpkg.com/@profullstack/charts@0.3.0/dist/charts.js';
+  $('#revenue').chart('area', [{ month: 'Jan', revenue: 31000 }, { month: 'Feb', revenue: 34500 }]);
+</script>
+```
+
+See `examples/charts.html`.
+
 ## Documentation
 
 - `docs/agent-guide.md` — complete generation and usage guide.
