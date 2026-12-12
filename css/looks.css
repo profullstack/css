@@ -181,19 +181,26 @@
     color: #000; background: linear-gradient(#e0e0e0, #a8a8a8); border-block-start: 3px solid #fff;
   }
 
-  /* aol: 1996 AOL 3.0 on Windows. Teal desktop, gray chrome, navy title bars, You've Got Mail yellow */
+  /* aol: 1996 AOL 3.0 on Windows. Teal desktop, gray chrome, navy title bars, You've Got Mail yellow.
+     The page is one gray window on the teal desktop: #008080 is mid-luminance, so neither black (4.4:1)
+     nor white (4.8:1) text reads on it, and nothing but the frame sits there. Links are navy, not the
+     button gray, so they never vanish into a gray surface. */
   :root[data-look="aol"] {
     color-scheme: light;
     --pf-font-sans: Tahoma, "MS Sans Serif", Arial, sans-serif;
-    --pf-color-canvas: #008080; --pf-color-surface: #c0c0c0; --pf-color-surface-raised: #d4d0c8;
-    --pf-color-ink: #000; --pf-color-ink-muted: #202020; --pf-color-border: #808080;
-    --pf-color-primary: #c0c0c0; --pf-color-primary-hover: #d4d0c8; --pf-color-on-primary: #000;
-    --pf-color-accent: #000080; --pf-color-focus: #000080;
+    --pf-color-canvas: #c0c0c0; --pf-color-surface: #d4d0c8; --pf-color-surface-raised: #e4e1da;
+    --pf-color-ink: #000; --pf-color-ink-muted: #303030; --pf-color-border: #808080;
+    --pf-color-primary: #000080; --pf-color-primary-hover: #0000cc; --pf-color-on-primary: #fff;
+    --pf-color-accent: #0000cc; --pf-color-focus: #000080;
     --pf-radius-sm: 0; --pf-radius-md: 0; --pf-radius-lg: 0;
+    background: #008080; padding: 10px; min-block-size: 100%; box-sizing: border-box;
   }
-  :root[data-look="aol"] main > header, :root[data-look="aol"] main > :first-child { color: #fff; }
-  :root[data-look="aol"] h1 { color: #fff; text-shadow: 2px 2px 0 #000; }
-  :root[data-look="aol"] h1::before { content: "\25B2 "; color: #ffcc00; text-shadow: 2px 2px 0 #0033cc; }
+  :root[data-look="aol"] body {
+    min-block-size: calc(100vh - 20px); background: var(--pf-color-canvas); color: var(--pf-color-ink);
+    border: 2px solid; border-color: #fff #404040 #404040 #fff; box-shadow: 1px 1px 0 #000;
+  }
+  :root[data-look="aol"] h1 { color: #000080; text-shadow: 1px 1px 0 #fff; }
+  :root[data-look="aol"] h1::before { content: "\25B2 "; color: #ffcc00; text-shadow: 1px 1px 0 #000080; }
   :root[data-look="aol"] .card {
     position: relative; padding-block-start: 2.3rem; color: #000;
     border: 2px solid; border-color: #fff #404040 #404040 #fff; box-shadow: 1px 1px 0 #000;
@@ -205,10 +212,13 @@
   :root[data-look="aol"] .card::after {
     content: "_ \25A1 \2715"; position: absolute; inset: 4px 8px auto auto; font: 700 .7rem/1.1rem Tahoma, sans-serif; color: #fff;
   }
-  :root[data-look="aol"] button, :root[data-look="aol"] .button { border: 2px solid; border-color: #fff #404040 #404040 #fff; color: #000; }
+  :root[data-look="aol"] :is(button, .button) {
+    background: #c0c0c0; color: #000; border: 2px solid; border-color: #fff #404040 #404040 #fff;
+  }
+  :root[data-look="aol"] :is(button, .button):hover { background: #d4d0c8; color: #000; }
   :root[data-look="aol"] .badge { background: #ffcc00; color: #000; border-color: #000; }
   :root[data-look="aol"] .badge::before { content: "\2709  "; }
-  :root[data-look="aol"] input:not([type="radio"], [type="checkbox"], [type="range"], [type="color"]) { background: #fff; border: 2px solid; border-color: #404040 #fff #fff #404040; }
+  :root[data-look="aol"] input:not([type="radio"], [type="checkbox"], [type="range"], [type="color"]) { background: #fff; color: #000; border: 2px solid; border-color: #404040 #fff #fff #404040; }
 
   /* compuserve: CompuServe Information Manager for DOS. Blue screen, cyan menu bar, double-line boxes */
   :root[data-look="compuserve"] {
