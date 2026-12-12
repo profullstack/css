@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2 — 2026-12-12
+
+- `aol` look: links were the button gray (`#c0c0c0`) on gray surfaces, so they vanished, and text sat on the mid-luminance teal desktop (4.4:1 black, 4.8:1 white). The page is now one gray bevelled window inside a teal desktop frame, links are navy (10.4:1 on surfaces), buttons keep the gray chrome explicitly, and `h1` is navy instead of white.
+
 ## 0.6.1 — 2026-12-02
 
 - High converting looks: the call to action is a filled primary button inside `.field-group` too (it rendered as a neutral add-on).
